@@ -91,6 +91,22 @@ void bns_t::PmlSetup(){
       }
     }
 
+    //bounding boxes must be global, otherwise sigma depends on the partition
+    comm.Allreduce(xmin, Comm::Min);
+    comm.Allreduce(ymin, Comm::Min);
+    comm.Allreduce(xmax, Comm::Max);
+    comm.Allreduce(ymax, Comm::Max);
+    comm.Allreduce(pmlxmin, Comm::Min);
+    comm.Allreduce(pmlymin, Comm::Min);
+    comm.Allreduce(pmlxmax, Comm::Max);
+    comm.Allreduce(pmlymax, Comm::Max);
+    if(mesh.dim==3){
+      comm.Allreduce(zmin, Comm::Min);
+      comm.Allreduce(zmax, Comm::Max);
+      comm.Allreduce(pmlzmin, Comm::Min);
+      comm.Allreduce(pmlzmax, Comm::Max);
+    }
+
     dfloat xmaxScale =0., xminScale=0.;
     dfloat ymaxScale =0., yminScale=0.;
     dfloat zmaxScale =0., zminScale=0.;
